@@ -48,7 +48,7 @@ python3 -m testforge.cli --module demo2/checkout.py \
 # One-page web UI (paste a module, see scored results)
 python3 -m testforge.web   # http://127.0.0.1:8765
 
-# TestForge's own tests (7 tests)
+# TestForge's own tests (8 tests)
 python3 -m unittest discover -s tests -v
 ```
 
