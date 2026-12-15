@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .generator import generate
 from .runner import run_all
+from .scoring import select
 
 PAGE = """<!doctype html><html lang="id"><head><meta charset="utf-8">
 <title>TestForge</title><style>
@@ -33,7 +34,7 @@ async function run(){
   const icon={'lulus':'🟢','gagal-menangkap-bug':'🔴','error':'⚠️'};
   for(const row of data.results){
     const li=document.createElement('li');
-    li.textContent=`${icon[row.status]} [${row.status}] ${row.function}::${row.name} (${row.origin}) — ${row.detail}`;
+    li.textContent=`${icon[row.status]} [${row.status}] ${row.function}::${row.name} (${row.origin}, skor ${row.score}) — ${row.detail}`;
     out.appendChild(li);}
   if(!data.results.length)out.innerHTML='<li>Tidak ada kandidat — tambahkan Example: di docstring.</li>';
 }
@@ -60,11 +61,17 @@ class Handler(BaseHTTPRequestHandler):
         with tempfile.TemporaryDirectory() as tmp:
             module = Path(tmp, "target_module.py")
             module.write_text(source)
+            raw = []
             for fn in functions:
-                for r in run_all(module, generate(source, fn)):
-                    results.append({"function": fn, "name": r.candidate.name,
-                                    "origin": r.candidate.origin,
-                                    "status": r.status, "detail": r.detail})
+                raw.extend(run_all(module, generate(source, fn)))
+            kept, stats = select(raw)
+            for s in kept:
+                r = s.result
+                results.append({"function": r.candidate.name.split("__")[0],
+                                "name": r.candidate.name,
+                                "origin": r.candidate.origin,
+                                "status": r.status, "score": s.score,
+                                "detail": r.detail})
         self._send(200, json.dumps({"results": results}).encode(), "application/json")
 
     def _send(self, code, body, ctype):

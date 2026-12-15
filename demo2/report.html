@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>TestForge report — checkout.py</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ddd;padding:.5rem;text-align:left;vertical-align:top}
+th{background:#f5f5f5} pre{margin:0;white-space:pre-wrap;font-size:.85em}
+.diff{background:#f8f8f8;padding:1rem;overflow-x:auto}
+.score{font-weight:700;text-align:center} .detail{color:#555;font-size:.85em;margin-top:.3rem}
+.verdict{font-size:1.15rem;font-weight:700} .stats{color:#444}
+</style></head><body>
+<h1>🔨 TestForge report — <code>checkout.py</code></h1>
+<p class="verdict">🔴 4 bug tertangkap sebelum merge.</p>
+<p class="stats">8 kandidat dijalankan di sandbox ·
+0 duplikat dibuang ·
+0 error disaring ·
+8 test bermakna ditampilkan (skor kebermaknaan).</p>
+
+<h2>Test bermakna (terurut skor)</h2>
+<table><tr><th>Hasil</th><th>Nama</th><th>Asal</th><th>Skor</th>
+<th>Kenapa bermakna</th><th>Kode + detail eksekusi</th></tr>
+<tr><td>🔴 menangkap bug</td><td><code>loyalty_points__spec_example_2</code></td><td>spec-example</td><td class='score'>110</td><td>menangkap bug: kode bertentangan dengan spec-nya sendiri</td><td><pre>assert loyalty_points(9999) == 0, &#x27;spec says loyalty_points(9999) == 0, got &#x27; + repr(loyalty_points(9999))</pre><div class='detail'>AssertionError: spec says loyalty_points(9999) == 0, got 1</div></td></tr><tr><td>🔴 menangkap bug</td><td><code>loyalty_points__spec_example_4</code></td><td>spec-example</td><td class='score'>110</td><td>menangkap bug: kode bertentangan dengan spec-nya sendiri</td><td><pre>assert loyalty_points(25999) == 2, &#x27;spec says loyalty_points(25999) == 2, got &#x27; + repr(loyalty_points(25999))</pre><div class='detail'>AssertionError: spec says loyalty_points(25999) == 2, got 3</div></td></tr><tr><td>🔴 menangkap bug</td><td><code>price_with_tax__spec_example_3</code></td><td>spec-example</td><td class='score'>110</td><td>menangkap bug: kode bertentangan dengan spec-nya sendiri</td><td><pre>assert price_with_tax(550) == 611, &#x27;spec says price_with_tax(550) == 611, got &#x27; + repr(price_with_tax(550))</pre><div class='detail'>AssertionError: spec says price_with_tax(550) == 611, got 610</div></td></tr><tr><td>🔴 menangkap bug</td><td><code>price_with_tax__spec_example_4</code></td><td>spec-example</td><td class='score'>110</td><td>menangkap bug: kode bertentangan dengan spec-nya sendiri</td><td><pre>assert price_with_tax(950) == 1055, &#x27;spec says price_with_tax(950) == 1055, got &#x27; + repr(price_with_tax(950))</pre><div class='detail'>AssertionError: spec says price_with_tax(950) == 1055, got 1054</div></td></tr><tr><td>🟢 lulus</td><td><code>loyalty_points__spec_example_3</code></td><td>spec-example</td><td class='score'>60</td><td>lulus dan mengunci perilaku sesuai spec</td><td><pre>assert loyalty_points(10000) == 1, &#x27;spec says loyalty_points(10000) == 1, got &#x27; + repr(loyalty_points(10000))</pre><div class='detail'>OK</div></td></tr><tr><td>🟢 lulus</td><td><code>loyalty_points__spec_example_5</code></td><td>spec-example</td><td class='score'>60</td><td>lulus dan mengunci perilaku sesuai spec</td><td><pre>assert loyalty_points(0) == 0, &#x27;spec says loyalty_points(0) == 0, got &#x27; + repr(loyalty_points(0))</pre><div class='detail'>OK</div></td></tr><tr><td>🟢 lulus</td><td><code>price_with_tax__spec_example_2</code></td><td>spec-example</td><td class='score'>60</td><td>lulus dan mengunci perilaku sesuai spec</td><td><pre>assert price_with_tax(100000) == 111000, &#x27;spec says price_with_tax(100000) == 111000, got &#x27; + repr(price_with_tax(100000))</pre><div class='detail'>OK</div></td></tr><tr><td>🟢 lulus</td><td><code>price_with_tax__spec_example_5</code></td><td>spec-example</td><td class='score'>60</td><td>lulus dan mengunci perilaku sesuai spec</td><td><pre>assert price_with_tax(0) == 0, &#x27;spec says price_with_tax(0) == 0, got &#x27; + repr(price_with_tax(0))</pre><div class='detail'>OK</div></td></tr>
+</table>
+<p class="stats">Dihasilkan TestForge — kandidat ditulis (rule-based /
+model Fireworks), dijalankan di sandbox terisolasi, dan dipilih
+berdasarkan hasil eksekusi, bukan tebakan.</p>
+</body></html>

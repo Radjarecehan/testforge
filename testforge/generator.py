@@ -55,7 +55,7 @@ def generate(source: str, function_name: str) -> list[Candidate]:
             expr, expected = m.group(1).strip(), m.group(2).strip()
             candidates.append(
                 Candidate(
-                    name=f"spec_example_{i}",
+                    name=f"{function_name}__spec_example_{i}",
                     code=f"assert {expr} == {expected}, "
                     f"'spec says {expr} == {expected}, got ' + repr({expr})",
                     origin="spec-example",
@@ -79,7 +79,7 @@ def generate(source: str, function_name: str) -> list[Candidate]:
                 v = int(v) if v == int(v) else v
                 candidates.append(
                     Candidate(
-                        name=f"boundary_{v}",
+                        name=f"{function_name}__boundary_{v}",
                         code=(
                             f"_r1 = {function_name}({v})\n"
                             f"_r2 = {function_name}({v})\n"
@@ -94,6 +94,6 @@ def generate(source: str, function_name: str) -> list[Candidate]:
             fireworks_client.generate_candidates(source, function_name)
         ):
             candidates.append(
-                Candidate(name=f"model_{i}", code=snippet, origin="fireworks-model")
+                Candidate(name=f"{function_name}__model_{i}", code=snippet, origin="fireworks-model")
             )
     return candidates
