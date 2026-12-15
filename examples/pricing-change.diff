@@ -1,0 +1,10 @@
+diff --git a/pricing.py b/pricing.py
+--- a/pricing.py
++++ b/pricing.py
+@@ -8,6 +8,6 @@ def apply_discount(total):
+     Example: apply_discount(200) == 180.0
+     """
+-    if total >= 100:
++    if total > 100:
+         return total * 0.9
+     return total
