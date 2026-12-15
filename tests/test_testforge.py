@@ -1,11 +1,12 @@
 """TestForge's own tests (stdlib unittest, no dependencies)."""
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from testforge.cli import forge_all
+from testforge.cli import forge, forge_all
 from testforge.diffparse import parse_diff
 from testforge.generator import Candidate, generate
 from testforge.report import render_html, render_test_file
@@ -81,6 +82,23 @@ class TestReportExport(unittest.TestCase):
         kept, stats = select(results)
         self.assertEqual(stats["bugs_caught"], 0)
         self.assertTrue(all(s.result.status == PASS for s in kept))
+
+
+class TestCliForge(unittest.TestCase):
+    def test_forge_exit_codes_and_artifacts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            report_path = tmp / "report.html"
+            tests_path = tmp / "test_forged.py"
+            code = forge(
+                DEMO2 / "checkout.py",
+                report_path=report_path,
+                tests_path=tests_path,
+            )
+            self.assertEqual(code, 1)
+            self.assertTrue(report_path.exists())
+            self.assertTrue(tests_path.exists())
+        self.assertEqual(forge(DEMO2 / "checkout_fixed.py"), 0)
 
 
 if __name__ == "__main__":
