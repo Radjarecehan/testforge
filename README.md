@@ -1,5 +1,7 @@
 # TestForge 🔨
 
+[![CI](https://github.com/Radjarecehan/testforge/actions/workflows/ci.yml/badge.svg)](https://github.com/Radjarecehan/testforge/actions/workflows/ci.yml)
+
 **The missing tests — written, run, and proven before merge.**
 
 Paste a Python module (or point TestForge at a changed file + its diff).
