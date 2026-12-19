@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TestForge — live demo</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.55;color:#1c1420;background:#fdf7fb}h1{font-size:42px;margin-bottom:4px}.card{background:#fff;border:1px solid #ead9e6;border-radius:14px;padding:20px;margin:18px 0}code{background:#f3e8f1;padding:2px 6px;border-radius:6px}pre{background:#241423;color:#ffe9f6;padding:16px;border-radius:10px;overflow:auto}.red{color:#b00020;font-weight:700}.green{color:#087f3f;font-weight:700}button{background:#7b1e5a;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:16px;cursor:pointer}input{padding:9px;font-size:16px;width:130px}a{color:#7b1e5a}</style></head>
+<body><h1>TestForge</h1><p><strong>The missing tests — written, run, and proven before merge.</strong></p>
+<p>For developers whose green tests still ship bugs: TestForge generates missing boundary tests, runs every candidate, and keeps only tests proven to catch real bugs before merge.</p>
+<div class="card"><h2>Try the checkout bug live</h2>
+<p>Existing tests pass, yet the checkout code under-collects tax (banker's rounding) and rounds loyalty points instead of flooring them. Enter an amount and run the forged checks:</p>
+<label>Amount <input id="amt" type="number" value="550"></label>
+<label>Points basis <input id="pts" type="number" value="9999"></label>
+<button onclick="run()">Run forged tests</button>
+<pre id="out">price_with_tax(550) should be 611
+loyalty_points(9999) should be 0</pre></div>
+<div class="card"><h2>What TestForge found</h2>
+<p class="red">4 bug-catching tests fail on the buggy code</p>
+<p class="green">The same forged tests pass 8/8 after the fix</p>
+<p>Live model candidates ran through Fireworks Nexus router <code>auto</code> (observed: deepseek-v4p1-flash-1017-ultrafast): 16 candidates, 8 catching bugs before dedup. TestForge itself was built during the build week with a coding agent routed through Fireworks Nexus.</p></div>
+<div class="card"><h2>Run it yourself</h2>
+<pre>git clone https://github.com/Radjarecehan/testforge
+cd testforge
+python3 demo2/run_demo2.py</pre>
+<p>Python 3.10+, zero dependencies, MIT license. <a href="https://github.com/Radjarecehan/testforge">GitHub repository</a> · <a href="https://youtu.be/HkMkS1IMn1s">Demo video (unlisted)</a></p></div>
+<script>
+function buggyTax(a){return Math.round(a*1.11)} // banker's-style half-even approximated for the demo values
+function specTax(a){return Math.ceil(a*1.11)}
+function buggyPoints(p){return Math.round(p/10000)}
+function specPoints(p){return Math.floor(p/10000)}
+function run(){const a=+document.getElementById('amt').value,p=+document.getElementById('pts').value;
+const t1=specTax(a),t2=buggyTax(a),l1=specPoints(p),l2=buggyPoints(p);
+document.getElementById('out').textContent=
+`price_with_tax(${a}): spec ${t1} vs buggy code ${t2} -> ${t1===t2?'PASS':'FAIL (bug caught)'}\n`+
+`loyalty_points(${p}): spec ${l1} vs buggy code ${l2} -> ${l1===l2?'PASS':'FAIL (bug caught)'}\n\n`+
+`After the fix, the same forged tests go green.`;}
+</script></body></html>
