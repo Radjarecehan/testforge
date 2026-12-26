@@ -1,0 +1,17 @@
+{
+  "client_id": "https://radjarecehan.github.io/testforge/oauth/client.json",
+  "client_name": "Abidil SimScale MCP Test Client",
+  "client_uri": "https://radjarecehan.github.io/testforge/",
+  "redirect_uris": [
+    "https://agent.meta.ai/api/hatch/oauth/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "scope": "read:* write:chat write:project offline_access"
+}
